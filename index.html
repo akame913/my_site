@@ -1,98 +1,83 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Googleカラースタイル付きタブコンテンツ - メニュー</title>
-    <!-- Tailwind CSS CDNをロード -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* Googleのブランドカラー定義 */
-        .google-blue { --tw-bg-opacity: 1; background-color: rgb(66 133 244 / var(--tw-bg-opacity)); }
-        .google-red { --tw-bg-opacity: 1; background-color: rgb(234 67 53 / var(--tw-bg-opacity)); }
-        .google-yellow { --tw-bg-opacity: 1; background-color: rgb(251 188 5 / var(--tw-bg-opacity)); }
-        .google-green { --tw-bg-opacity: 1; background-color: rgb(52 168 83 / var(--tw-bg-opacity)); }
-
-        .google-blue-text { color: rgb(66 133 244); }
-        .google-red-text { color: rgb(234 67 53); }
-        .google-yellow-text { color: rgb(251 188 5); }
-        .google-green-text { color: rgb(52 168 83); }
-
-        /* スタイルベース */
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8f9fa; /* 非常に明るいグレー */
-            display: flex;
-            justify-content: center;
-            padding: 2rem;
-            min-height: 100vh;
-        }
-
-        .menu-link {
-            transition: all 0.2s ease;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100px; /* ボタンの高さを固定 */
-            border-radius: 0.75rem;
-            text-decoration: none;
-            color: white;
-            font-weight: 700;
-            font-size: 1.25rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-        }
-
-        .menu-link:hover {
-            opacity: 0.9;
-            transform: translateY(-2px);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>うみと一緒に ― 学びと整理の記録</title>
+<style>
+  :root{
+    --ink:#2b3e54; --sub:#5a6978; --bg:#f7f3eb; --card:#ffffff;
+    --blue:#46587e; --green:#47785f; --brown:#96693c; --purple:#5f558c; --teal:#367d87;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.8}
+  .wrap{max-width:880px;margin:0 auto;padding:24px 16px 48px}
+  header{text-align:center;padding:32px 0 8px}
+  header h1{font-size:2rem;margin:0 0 8px}
+  header p{color:var(--sub);margin:0}
+  .cover{width:100%;border-radius:16px;margin:24px 0;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+  h2{font-size:1.3rem;border-left:6px solid var(--teal);padding-left:10px;margin:36px 0 16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{background:var(--card);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink);
+        box-shadow:0 2px 8px rgba(0,0,0,.07);display:block;transition:transform .15s ease}
+  .card:hover{transform:translateY(-3px)}
+  .card .tag{display:inline-block;font-size:.78rem;color:#fff;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+  .card h3{margin:0 0 6px;font-size:1.08rem}
+  .card p{margin:0;color:var(--sub);font-size:.92rem}
+  .soon{opacity:.55;pointer-events:none}
+  footer{text-align:center;color:#9aa3ab;font-size:.85rem;margin-top:48px;border-top:1px solid #e3ddd0;padding-top:16px}
+</style>
 </head>
-<body class="p-4 sm:p-8">
+<body>
+<div class="wrap">
 
-    <div id="app" class="w-full max-w-4xl bg-white shadow-xl rounded-2xl overflow-hidden p-6 sm:p-8">
+  <header>
+    <h1>うみと一緒に ― 学びと整理の記録</h1>
+    <p>AIアシスタント「うみ」と一緒に作ってきた、学びと暮らしの仕組みを紹介するサイトです。</p>
+  </header>
 
-        <!-- ヘッダーとタイトル -->
-        <header class="pb-6 border-b border-gray-100 mb-8">
-            <h1 class="text-3xl font-bold text-gray-800">
-                <span class="google-blue-text">G</span>
-                <span class="google-red-text">o</span>
-                <span class="google-yellow-text">o</span>
-                <span class="google-blue-text">g</span>
-                <span class="google-green-text">l</span>
-                <span class="google-red-text">e</span> スタイル コンテンツ メニュー
-            </h1>
-            <p class="text-gray-500 mt-1">以下のリンクから各コンテンツページへ移動してください。</p>
-        </header>
+  <img class="cover" src="images/note01_cover_umi.jpg" alt="机の前に座る後ろ姿と、眼鏡をかけた緑のカメのキャラクター（うみ）">
 
-        <!-- コンテンツリンクエリア (グリッドレイアウトに変更) -->
-        <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  <h2>連載「うみと一緒にやってきたこと」</h2>
+  <div class="grid">
+    <a class="card" href="umi01.html">
+      <span class="tag" style="background:var(--blue)">第1回</span>
+      <h3>1か月の作業を、少しずつ公開していくことにしました</h3>
+      <p>学習資料ライブラリ、写真・音楽アーカイブ、全体の地図など、全体の紹介です。</p>
+    </a>
+    <a class="card soon" href="#">
+      <span class="tag" style="background:var(--green)">第2回</span>
+      <h3>学習資料ライブラリ（予定）</h3>
+      <p>約1,400件の資料を、探せる目録にした工夫の話です。</p>
+    </a>
+    <a class="card soon" href="#">
+      <span class="tag" style="background:var(--brown)">第3回</span>
+      <h3>写真・音楽アーカイブと全体の地図（予定）</h3>
+      <p>散らばったものを集めずに、案内図でつなぐ方法です。</p>
+    </a>
+  </div>
 
-            <!-- コンテンツ 1: 青 -->
-            <a href="content1_infographic.html" class="menu-link google-blue">世界の三大宗教の比較</a>
+  <h2>学びのコンテンツ</h2>
+  <div class="grid">
+    <a class="card" href="content1_infographic.html">
+      <span class="tag" style="background:var(--purple)">宗教</span>
+      <h3>世界の三大宗教の比較</h3>
+      <p>キリスト教、イスラム教、仏教を、信者数や起源のタイムラインで比べたインフォグラフィックです。</p>
+    </a>
+    <a class="card" href="content2.html">
+      <span class="tag" style="background:var(--teal)">仏像</span>
+      <h3>仏像の世界</h3>
+      <p>如来・菩薩・明王・天部という仏像の階層と役割を解き明かすページです。</p>
+    </a>
+  </div>
 
-            <!-- コンテンツ 2: 赤 -->
-            <a href="content2.html" class="menu-link google-red">仏像の世界</a>
+  <h2>このサイトについて</h2>
+  <p>公開するのは「学びや仕組みの話」までです。関係者の氏名や健康情報、連絡先などの個人情報は掲載しません。
+     文章の下書きはうみが作り、内容の確認と公開は本人が行っています。同じ内容は
+     <a href="NOTE_URL">note</a> でも連載しています。</p>
 
-            <!-- コンテンツ 3: 黄 -->
-            <a href="content3.html" class="menu-link google-yellow">コンテンツ 3 (黄)</a>
-
-            <!-- コンテンツ 4: 緑 -->
-            <a href="content4.html" class="menu-link google-green">コンテンツ 4 (緑)</a>
-
-            <!-- コンテンツ 5: 青/赤 -->
-            <a href="content5.html" class="menu-link bg-gradient-to-r from-blue-500 to-red-500">コンテンツ 5 (青 & 赤)</a>
-
-            <!-- コンテンツ 6: 黄/緑 -->
-            <a href="content6.html" class="menu-link bg-gradient-to-r from-yellow-500 to-green-500">コンテンツ 6 (黄 & 緑)</a>
-        
-        </main>
-
-        <!-- フッター -->
-        <footer class="p-4 text-center text-sm text-gray-400 border-t border-gray-100 mt-8">
-            &copy; 2025 Googleカラースタイルデモ. 全てのコンテンツは個別のファイルに分離されました。
-        </footer>
-
-    </div>
+  <footer>&copy; 2026 うみと一緒に ― 学びと整理の記録</footer>
+</div>
 </body>
 </html>
