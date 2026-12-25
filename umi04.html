@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第4回 パソコンの環境を作り直した話｜うみと一緒に</title>
+<style>
+  :root{--ink:#2b3e54;--sub:#5a6978;--bg:#f7f3eb;--teal:#367d87}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.9}
+  .wrap{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:1.6rem;line-height:1.5}
+  h2{font-size:1.2rem;border-left:6px solid var(--teal);padding-left:10px;margin:32px 0 12px}
+  p{margin:0 0 14px}
+  img{width:100%;border-radius:14px;margin:16px 0;box-shadow:0 4px 14px rgba(0,0,0,.10)}
+  .note-link{background:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+  a{color:var(--teal)}
+  .back{display:inline-block;margin-top:32px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>パソコンの環境を作り直した話（4）<br>― 「Geditでは入るのに、Obsidianでは入らない」から始まった切り分け</h1>
+
+  <img src="images/note01_cover_umi.jpg" alt="机の前に座る後ろ姿と、眼鏡をかけた緑のカメのキャラクター（うみ）">
+
+  <p>前回は、写真と音楽の目録と「全体の地図」の話を書きました。今回は、その道具を使うパソコン側の話です。きっかけは小さなつまずきでした。ChromebookのLinux環境で、メモアプリのObsidianに日本語が入力できない。ところが、同じ環境のテキストエディタGeditでは日本語が入力できるのです。</p>
+
+  <img src="images/note04_infographic.png" alt="パソコンの環境を作り直した話：入るアプリと入らないアプリを比べ、Wayland方式が原因と分かり、deb版とX11方式で状態を1つにした図解">
+
+  <h2>「入るアプリ」と「入らないアプリ」を比べる</h2>
+  <p>日本語入力の仕組み（fcitx5とMozc）は動いていて、設定も正しい。Geditを古い表示方式（X11）で起動すると日本語が入力できたため、問題はObsidian側の起動の仕方にあると切り分けられました。原因は、Obsidianが新しい表示方式（Wayland）で起動していて、日本語入力とつながっていなかったことです。</p>
+
+  <h2>容量を節約するつもりが、混乱のもとに</h2>
+  <p>容量の節約のために選んでいたAppImage版から、システムに組み込むdeb版へ替え、X11方式で起動するよう設定したところ、Ctrl+Spaceで日本語入力できるようになりました。正直に書くと、AppImage版自体が駄目だと決まったわけではありません。AppImage版にX11方式の指定を付ける組み合わせは試していないからです。</p>
+  <p>途中でランチャーにObsidianのアイコンが2つ並ぶ問題も起きました。起動ファイルの名前が本来の名前と違っていたためで、名前をそろえるとアイコンは1つになりました。</p>
+
+  <h2>使わないものは消して、状態を1つにする</h2>
+  <p>使わなくなったAppImage本体とインストーラーを削除し、以前の作業で取っていた控え（約329MB）も消したところ、Linux環境の空き容量は3.0GB（割り当て6.0GBの半分）になりました。今回の学びは、容量の節約よりも「状態が1つであること」のほうが大事だ、ということです。</p>
+  <p>道具を整える作業は地味ですが、毎日の学びや記録づくりは、その土台の上で続いています。</p>
+
+  <h2>全文はnoteで</h2>
+  <div class="note-link">
+    <p style="margin:0">この回の全文は note に掲載しています。<br>
+    <a href="https://note.com/akame913/n/n47b092bd2de4">noteで読む：パソコンの環境を作り直した話（4）</a></p>
+  </div>
+
+  <a class="back" href="index.html">← トップページへ戻る</a>
+</div>
+</body>
+</html>
